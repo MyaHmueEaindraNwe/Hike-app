@@ -19,11 +19,11 @@ class AddObservationFragment : Fragment() {
     private val binding get() = _binding!!
     private val viewModel: HikeViewModel by activityViewModels()
 
-    private var hikeId: Int = 0
+    private var hikeId: Long = 0L
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        hikeId = requireArguments().getInt("hikeId", 0)
+        hikeId = requireArguments().getLong("hikeId", 0L)
     }
 
     override fun onCreateView(
@@ -54,7 +54,7 @@ class AddObservationFragment : Fragment() {
                 hikeId = hikeId,
                 observation = observationText,
                 time = currentDateTime,
-                comments = if (comments.isEmpty()) null else comments
+                comments = comments.ifEmpty { null }
             )
 
             viewModel.addObservation(obs) // ✅ <— FIXED: now used

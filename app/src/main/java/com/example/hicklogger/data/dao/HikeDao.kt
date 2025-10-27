@@ -72,4 +72,5 @@ interface HikeDao {
     // Check if a hike with the given name exists
     @Query("SELECT EXISTS(SELECT 1 FROM hikes WHERE name = :name)")
     suspend fun hikeExists(name: String): Boolean
+
 }

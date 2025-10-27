@@ -1,4 +1,4 @@
-package com.example.hicklogger.ui.list
+package com.example.hicklogger.ui.adapters
 
 import android.annotation.SuppressLint
 import android.view.LayoutInflater

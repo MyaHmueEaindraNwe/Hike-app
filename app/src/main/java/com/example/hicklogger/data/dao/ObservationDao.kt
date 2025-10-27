@@ -1,4 +1,4 @@
-package com.example.hikingobservation.data
+package com.example.hicklogger.data.dao
 
 import androidx.lifecycle.LiveData
 import androidx.room.*

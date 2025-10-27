@@ -5,9 +5,10 @@ import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import com.example.hicklogger.data.dao.HikeDao
+import com.example.hicklogger.data.dao.ObservationDao
 import com.example.hicklogger.data.entity.Hike
 import com.example.hicklogger.data.entity.Observation
-import com.example.hikingobservation.data.ObservationDao
+
 
 @Database(
     entities = [Hike::class, Observation::class],

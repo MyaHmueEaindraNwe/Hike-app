@@ -7,7 +7,7 @@ import androidx.room.PrimaryKey
 data class Observation(
     @PrimaryKey(autoGenerate = true)
     val id: Int = 0,
-    val hikeId: Int,
+    val hikeId: Long,
     val observation: String,
     val time: String,
     val comments: String? = null

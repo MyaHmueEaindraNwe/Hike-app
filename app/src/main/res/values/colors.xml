@@ -4,4 +4,11 @@
     <color name="white">#FFFFFFFF</color>
     <color name="red">#F44336</color>
     <color name="purple">#26619c</color>
+
+    <!-- Button green -->
+    <color name="light_green">#A5D6A7</color>      <!-- Light green for tracks -->
+    <color name="gray_light">#E0E0E0</color>       <!-- Light gray -->
+    <color name="gray_medium">#BDBDBD</color>
+    <color name="green_dark">#1B5E20</color>
+    <color name="green_light">#2E7D32</color><!-- Medium gray -->
 </resources>

@@ -14,6 +14,7 @@ class MainActivity : AppCompatActivity() {
 
         val btnAddHike = findViewById<Button>(R.id.btnAddHike)
         val btnViewHikes = findViewById<Button>(R.id.btnViewHikes)
+        val btnSearchHike = findViewById<Button>(R.id.btnSearchHike)
 
         btnAddHike.setOnClickListener {
             val intent = Intent(this, AddHikeActivity::class.java)
@@ -22,6 +23,12 @@ class MainActivity : AppCompatActivity() {
 
         btnViewHikes.setOnClickListener {
             val intent = Intent(this, HikeListActivity::class.java)
+            startActivity(intent)
+        }
+
+
+        btnSearchHike.setOnClickListener {
+            val intent = Intent(this, com.example.hicklogger.ui.list.SearchHikeActivity::class.java)
             startActivity(intent)
         }
     }

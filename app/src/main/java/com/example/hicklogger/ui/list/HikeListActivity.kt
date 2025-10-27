@@ -11,6 +11,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.hicklogger.R
 import com.example.hicklogger.data.entity.Hike
+import com.example.hicklogger.ui.adapters.HikeAdapter
 import com.example.hicklogger.ui.detail.HikeDetailActivity
 import com.example.hicklogger.viewmodel.HikeViewModel
 

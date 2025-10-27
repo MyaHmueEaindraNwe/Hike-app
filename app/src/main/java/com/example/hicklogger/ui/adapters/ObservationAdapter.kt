@@ -1,4 +1,4 @@
-package com.example.hikingobservation.ui.observation
+package com.example.hicklogger.ui.adapters
 
 import android.view.LayoutInflater
 import android.view.ViewGroup

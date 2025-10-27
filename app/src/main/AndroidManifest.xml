@@ -16,6 +16,7 @@
         <activity android:name=".ui.list.HikeListActivity" />
         <activity android:name=".ui.detail.HikeDetailActivity" />
         <activity android:name=".ui.list.ObservationListActivity" />
+        <activity android:name=".ui.list.SearchHikeActivity" />
 
 
         <activity

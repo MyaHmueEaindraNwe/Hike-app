@@ -1,9 +1,11 @@
 package com.example.hicklogger.data.repository
 
+import androidx.lifecycle.LiveData
 import com.example.hicklogger.data.dao.HikeDao
+import com.example.hicklogger.data.dao.ObservationDao
 import com.example.hicklogger.data.entity.Hike
 import com.example.hicklogger.data.entity.Observation
-import com.example.hikingobservation.data.ObservationDao
+
 
 class HikeRepository(
     private val hikeDao: HikeDao,
@@ -14,7 +16,9 @@ class HikeRepository(
     suspend fun updateHike(hike: Hike) = hikeDao.update(hike)
     suspend fun deleteHike(hike: Hike) = hikeDao.delete(hike)
     suspend fun deleteAllHikes() = hikeDao.deleteAll()
-    fun searchByPrefix(prefix: String) = hikeDao.searchByNamePrefix(prefix)
+    fun searchByNamePrefix(prefix: String): LiveData<List<Hike>> {
+        return hikeDao.searchByNamePrefix(prefix)
+    }
     fun advancedSearch(
         name: String?,
         location: String?,

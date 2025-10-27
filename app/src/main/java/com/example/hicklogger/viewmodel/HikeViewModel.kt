@@ -38,9 +38,6 @@ class HikeViewModel(application: Application) : AndroidViewModel(application) {
     fun deleteAllHikes() = viewModelScope.launch {
         repo.deleteAllHikes()
     }
-
-    fun searchByNamePrefix(prefix: String) = repo.searchByPrefix(prefix)
-
     fun getObservationsForHike(hikeId: Int): LiveData<List<Observation>> {
         return repo.getObservationsByHike(hikeId)
     }
@@ -55,5 +52,20 @@ class HikeViewModel(application: Application) : AndroidViewModel(application) {
 
     fun deleteObservation(obs: Observation) = viewModelScope.launch {
         repo.deleteObservation(obs)
+    }
+
+    fun searchByNamePrefix(prefix: String): LiveData<List<Hike>> {
+        return repo.searchByNamePrefix(prefix)
+    }
+
+    fun advancedSearch(
+        name: String?,
+        location: String?,
+        lengthMin: Double?,
+        lengthMax: Double?,
+        dateFrom: Long?,
+        dateTo: Long?
+    ): LiveData<List<Hike>> {
+        return repo.advancedSearch(name, location, lengthMin, lengthMax, dateFrom, dateTo)
     }
 }

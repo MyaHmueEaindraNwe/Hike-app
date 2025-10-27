@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.widget.*
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.widget.Toolbar
 import androidx.lifecycle.ViewModelProvider
 import com.example.hicklogger.R
 import com.example.hicklogger.data.entity.Hike
@@ -18,16 +19,24 @@ class AddHikeActivity : AppCompatActivity() {
 
     private lateinit var viewModel: HikeViewModel
     private var selectedDateMillis: Long = System.currentTimeMillis()
+    private var selectedWeather: String? = null
 
     @SuppressLint("UseSwitchCompatOrMaterialCode")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_add_hike)
 
-        // Initialize ViewModel
+        // --- Toolbar setup ---
+        val toolbar: Toolbar = findViewById(R.id.toolbar)
+        setSupportActionBar(toolbar)
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        supportActionBar?.title = "Add Hike"
+        toolbar.setNavigationOnClickListener { onBackPressedDispatcher.onBackPressed() }
+
+        // --- ViewModel ---
         viewModel = ViewModelProvider(this)[HikeViewModel::class.java]
 
-        // Find views
+        // --- Views ---
         val etName = findViewById<TextInputEditText>(R.id.etName)
         val etLocation = findViewById<TextInputEditText>(R.id.etLocation)
         val tvDate = findViewById<TextView>(R.id.tvDate)
@@ -35,10 +44,10 @@ class AddHikeActivity : AppCompatActivity() {
         val etLength = findViewById<TextInputEditText>(R.id.etLength)
         val spinnerDifficulty = findViewById<Spinner>(R.id.spinnerDifficulty)
         val etDescription = findViewById<TextInputEditText>(R.id.etDescription)
-        val etCustom1 = findViewById<TextInputEditText>(R.id.etCustom1)
+        val rgWeather = findViewById<RadioGroup>(R.id.rgWeather)
         val btnSubmit = findViewById<Button>(R.id.btnSubmit)
 
-        // Set up difficulty spinner
+        // --- Spinner setup ---
         val difficultyOptions = listOf("Easy", "Moderate", "Hard", "Very Hard")
         spinnerDifficulty.adapter = ArrayAdapter(
             this,
@@ -46,10 +55,10 @@ class AddHikeActivity : AppCompatActivity() {
             difficultyOptions
         )
 
-        // Default date display
+        // --- Default date ---
         tvDate.text = DateFormat.getDateInstance().format(Date(selectedDateMillis))
 
-        // Date picker dialog
+        // --- Date Picker ---
         tvDate.setOnClickListener {
             val cal = Calendar.getInstance()
             DatePickerDialog(
@@ -65,7 +74,17 @@ class AddHikeActivity : AppCompatActivity() {
             ).show()
         }
 
-        // Handle submission
+        // --- Weather selection ---
+        rgWeather.setOnCheckedChangeListener { _, checkedId ->
+            selectedWeather = when (checkedId) {
+                R.id.rbSunny -> "Sunny"
+                R.id.rbCloudy -> "Cloudy"
+                R.id.rbRainy -> "Rainy"
+                else -> null
+            }
+        }
+
+        // --- Submit ---
         btnSubmit.setOnClickListener {
             var isValid = true
 
@@ -92,29 +111,38 @@ class AddHikeActivity : AppCompatActivity() {
                 lengthKm = etLength.text.toString().toDoubleOrNull() ?: 0.0,
                 difficulty = spinnerDifficulty.selectedItem.toString(),
                 description = etDescription.text?.toString()?.takeIf { it.isNotBlank() },
-                customField1 = etCustom1.text?.toString()?.takeIf { it.isNotBlank() },
+                customField1 = selectedWeather, // ✅ store weather as customField1 for now
                 customField2 = null
             )
 
-            // Confirmation dialog
             val dateText = DateFormat.getDateInstance().format(Date(hike.dateMillis))
-            AlertDialog.Builder(this)
-                .setTitle("Confirm Hike")
-                .setMessage(
-                    """
-                    Save this hike?
+            val weatherText = selectedWeather ?: "Not specified"
+            val inflater = layoutInflater
+            val dialogView = inflater.inflate(R.layout.dialog_confirm_hike, null)
 
-                    ${hike.name} - ${hike.location}
-                    Date: $dateText
-                    Difficulty: ${hike.difficulty}
-                    Length: ${hike.lengthKm} km
-                    Parking: ${if (hike.parkingAvailable) "Yes" else "No"}
-                    """.trimIndent()
-                )
+
+
+
+            val detailsMessage = """
+    Hike: ${hike.name} - ${hike.location}
+    Date: $dateText
+    Difficulty: ${hike.difficulty}
+    Length: ${hike.lengthKm} km
+    Parking: ${if (hike.parkingAvailable) "Yes" else "No"}
+    Weather: $weatherText
+""".trimIndent()
+
+
+            val detailsTextView = dialogView.findViewById<TextView>(R.id.tv_dialog_details)
+            detailsTextView.text = detailsMessage
+
+
+            AlertDialog.Builder(this)
+                .setView(dialogView)
                 .setPositiveButton("Save") { _, _ ->
                     viewModel.insertHike(hike) { id ->
                         runOnUiThread {
-                            Toast.makeText(this, "Saved (id=$id)", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(this, "Hike saved (id=$id)", Toast.LENGTH_SHORT).show()
                             finish()
                         }
                     }

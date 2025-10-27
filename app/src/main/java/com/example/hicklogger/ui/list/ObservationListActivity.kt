@@ -18,11 +18,13 @@ class ObservationListActivity : AppCompatActivity() {
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         supportActionBar?.title = "Observations"
 
-        val hikeId = intent.getIntExtra("HIKE_ID", 0)
+        val hikeId = intent.getLongExtra("HIKE_ID", -1L)
 
         if (savedInstanceState == null) {
             val fragment = ObservationListFragment().apply {
-                arguments = Bundle().apply { putInt("hikeId", hikeId) }
+                arguments = Bundle().apply {
+                    putLong("hikeId", hikeId)
+                }
             }
             supportFragmentManager.commit {
                 replace(R.id.fragment_container, fragment)

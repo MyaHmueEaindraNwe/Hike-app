@@ -10,10 +10,12 @@ import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.hicklogger.R
 import com.example.hicklogger.data.entity.Observation
 import com.example.hicklogger.databinding.FragmentObservationListBinding
+import com.example.hicklogger.ui.adapters.ObservationAdapter
 import com.example.hicklogger.viewmodel.HikeViewModel
-import com.example.hikingobservation.ui.observation.ObservationAdapter
+
 
 class ObservationListFragment : Fragment() {
 
@@ -21,11 +23,11 @@ class ObservationListFragment : Fragment() {
     private val binding get() = _binding!!
     private val viewModel: HikeViewModel by activityViewModels()
 
-    private var hikeId: Int = 0
+    private var hikeId: Long = 0L
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        hikeId = requireArguments().getInt("hikeId", 0)
+        hikeId = requireArguments().getLong("hikeId", 0L)
     }
 
     override fun onCreateView(
@@ -47,18 +49,18 @@ class ObservationListFragment : Fragment() {
         binding.recyclerView.adapter = adapter
 
         // Observe LiveData
-        viewModel.getObservationsForHike(hikeId).observe(viewLifecycleOwner) { list ->
-            adapter.submitList(list)
-            binding.tvEmpty.visibility = if (list.isEmpty()) View.VISIBLE else View.GONE
-        }
+        viewModel.getObservationsForHike(hikeId.toInt())
+            .observe(viewLifecycleOwner) { observations ->
+                adapter.submitList(observations)
+            }
 
         // Add new observation
         binding.fabAddObservation.setOnClickListener {
-            val fragment = AddObservationFragment().apply {
-                arguments = Bundle().apply { putInt("hikeId", hikeId) }
+            val addFragment = AddObservationFragment().apply {
+                arguments = Bundle().apply { putLong("hikeId", hikeId) }
             }
             parentFragmentManager.beginTransaction()
-                .replace(com.example.hicklogger.R.id.fragment_container, fragment)
+                .replace(R.id.fragment_container, addFragment)
                 .addToBackStack(null)
                 .commit()
         }
